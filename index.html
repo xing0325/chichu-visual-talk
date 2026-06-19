@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>把惊奇做成工具 | Chichu Visual Talk</title>
+    <meta name="description" content="一个替代 PPT 的线下分享网站：平面设计、vibe coding、Obsidian 外接大脑、硬件探索、AI 银饰与同龄人共创。">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar" aria-label="演示导航">
+      <a class="brand" href="#cover" aria-label="回到开场">
+        <span class="brand-mark">C</span>
+        <span>Chichu / 在惊奇中工作</span>
+      </a>
+      <div class="top-actions">
+        <span class="page-count"><strong id="currentSlide">01</strong><span>/</span><span id="totalSlides">16</span></span>
+        <button class="icon-button" type="button" id="prevSlide" aria-label="上一屏"><i data-lucide="arrow-up"></i></button>
+        <button class="icon-button" type="button" id="nextSlide" aria-label="下一屏"><i data-lucide="arrow-down"></i></button>
+        <button class="icon-button" type="button" id="toggleFullscreen" aria-label="全屏"><i data-lucide="maximize"></i></button>
+      </div>
+    </header>
+
+    <nav class="rail" id="slideRail" aria-label="页面目录"></nav>
+
+    <main id="slides">
+      <section class="slide cover" id="cover" data-label="开场">
+        <div class="cover-media">
+          <img src="assets/images/chichu-business.png" alt="商务的 chichu">
+        </div>
+        <div class="slide-inner cover-grid">
+          <div class="cover-copy">
+            <p class="kicker">Offline sharing / visual website</p>
+            <h1>把惊奇做成工具</h1>
+            <p class="lead">从海报、网站、外接大脑，到硬件、银饰和同龄人的好奇黑客松。</p>
+          </div>
+          <div class="cover-stack" aria-label="分享主线">
+            <span>记录自己</span>
+            <span>让 AI 读懂</span>
+            <span>做出原型</span>
+            <span>带人一起玩</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide manifesto" id="manifesto" data-label="主线">
+        <div class="slide-inner manifesto-grid">
+          <div>
+            <p class="kicker">My change</p>
+            <h2>技术改变的不是软件列表，而是行动半径。</h2>
+          </div>
+          <div class="thesis-board">
+            <article>
+              <span>01</span>
+              <h3>想法不再只是想法</h3>
+              <p>我可以把一句话、一张草图、一个灵感，推进成能运行、能被看见、能被别人使用的东西。</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>格式变成能力</h3>
+              <p>HTML、Markdown、Excalidraw、STL 都是 AI 可读、可改、可复用的载体。</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>探索可以外溢</h3>
+              <p>我不只自己做，也把账号、教程、点子和工作流分给同龄人。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide posters" id="posters" data-label="平面设计">
+        <div class="slide-inner">
+          <div class="section-heading">
+            <p class="kicker">Graphic design evolution</p>
+            <h2>我的平面设计技术，经历了三次换挡。</h2>
+          </div>
+          <div class="poster-triptych">
+            <article class="poster-card">
+              <figure>
+                <img src="assets/images/poster-joker.png" alt="2025 秋冬成果展小丑牌海报" data-zoomable>
+              </figure>
+              <div>
+                <span class="eyebrow">2025 秋冬期末展</span>
+                <h3>Gemini 生图 + Canva 排版</h3>
+                <p>当时模型生成文字会出错，我需要反复调试，再把最后的排版拿回人手里。</p>
+                <strong>设计理念：小丑牌</strong>
+              </div>
+            </article>
+            <article class="poster-card">
+              <figure>
+                <img src="assets/images/poster-yes.png" alt="2026 春季戏剧海报" data-zoomable>
+              </figure>
+              <div>
+                <span class="eyebrow">2026 春季戏剧海报</span>
+                <h3>Claude 写 HTML 海报</h3>
+                <p>我第一次强烈意识到：HTML 不只是网页，它也是一种非常强大的平面设计格式。</p>
+                <strong>设计理念：“YES,”</strong>
+              </div>
+            </article>
+            <article class="poster-card">
+              <figure>
+                <img src="assets/images/poster-metro.png" alt="2026 春夏成果展地铁车窗海报" data-zoomable>
+              </figure>
+              <div>
+                <span class="eyebrow">2026 春夏期末展</span>
+                <h3>Image2 + 参考图 + 设计系统</h3>
+                <p>我给了广美车窗海报和色部义昭的参考，让 AI 进入更明确的视觉语言。</p>
+                <strong>设计理念：地铁 / 人生列车</strong>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide format" id="format" data-label="格式">
+        <div class="slide-inner format-grid">
+          <div class="format-copy">
+            <p class="kicker">Why HTML matters</p>
+            <h2>当设计变成代码，它就能被迭代、交互、复用、部署。</h2>
+            <p class="lead">这也是今天我不用 PPT，而是直接 coding 一个视觉网站的原因。</p>
+            <div class="format-flow" aria-label="设计格式变化">
+              <span>图片</span>
+              <i data-lucide="arrow-right"></i>
+              <span>HTML</span>
+              <i data-lucide="arrow-right"></i>
+              <span>网站</span>
+              <i data-lucide="arrow-right"></i>
+              <span>工具</span>
+            </div>
+          </div>
+          <div class="reference-wall">
+            <figure>
+              <img src="assets/images/ref-guangmei-window.jpg" alt="广州美术学院车窗样式参考图" data-zoomable>
+              <figcaption>广美车窗参考</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/images/ref-osaka-metro.jpg" alt="色部义昭 Osaka Metro 参考图" data-zoomable>
+              <figcaption>色部义昭 / Osaka Metro</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide school" id="school" data-label="学校网站">
+        <div class="slide-inner school-grid">
+          <div>
+            <p class="kicker">Websites for school</p>
+            <h2>我把学校需求做成了能被同学进入的场景。</h2>
+            <div class="site-links">
+              <a class="site-link" href="https://mofazhusha-production.up.railway.app/login.html" target="_blank" rel="noreferrer">
+                <span>嬷法大逃杀</span>
+                <strong>英语课签到网站，被我做成游戏。</strong>
+                <i data-lucide="external-link"></i>
+              </a>
+              <a class="site-link alt" href="https://2026.kiidschool.cn/" target="_blank" rel="noreferrer">
+                <span>钥匙玩校</span>
+                <strong>公众号内容被 Claude 帮我拆回文本和图片。</strong>
+                <i data-lucide="external-link"></i>
+              </a>
+            </div>
+          </div>
+          <div class="crawler-strip">
+            <img src="assets/images/crawler-powershell.jpg" alt="Claude 在 PowerShell 中运行爬虫的截图" data-zoomable>
+            <img src="assets/images/crawler-moments.png" alt="研究爬虫的朋友圈照片" data-zoomable>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide personal" id="personal" data-label="个人网站">
+        <div class="slide-inner personal-grid">
+          <div>
+            <p class="kicker">Personal website</p>
+            <h2>我的个人网站：hero 页面先把气质打出来。</h2>
+            <p class="lead">设计逻辑来自我喜欢的兰多诺里斯：速度感、鲜明对比、人物在第一视口形成记忆点。</p>
+          </div>
+          <div class="hero-prototype" aria-label="个人网站 hero 视觉草图">
+            <div class="speed-lines"></div>
+            <span class="corner-tag">LANDO LOGIC</span>
+            <h3>CHICHU<br>BUILDS<br>IN PUBLIC</h3>
+            <p>high contrast / kinetic blocks / first-screen identity</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide desktop" id="desktop" data-label="电脑">
+        <div class="slide-inner desktop-grid">
+          <div>
+            <p class="kicker">My computer</p>
+            <h2>我把最常用的软件，放在正前方。</h2>
+            <p class="lead">人已经太习惯手机端“正前方”的视野了。桌面也应该减少打开软件的阻力。</p>
+          </div>
+          <div class="desktop-map" aria-label="桌面排版示意">
+            <div class="screen-frame">
+              <div class="zone side">资料 / 收纳</div>
+              <div class="zone center">
+                <span>正前方</span>
+                <div class="app-row">
+                  <b>Obsidian</b>
+                  <b>Claude</b>
+                  <b>Browser</b>
+                  <b>VS Code</b>
+                </div>
+              </div>
+              <div class="zone side">输出 / 发布</div>
+            </div>
+            <p>灵感源自我研究过的电子书排版：眼睛最自然停留的位置，应该留给最高频动作。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide markdown" id="markdown" data-label="Markdown">
+        <div class="slide-inner markdown-grid">
+          <div>
+            <p class="kicker">Obsidian / Markdown</p>
+            <h2>我的记录本身，就是 AI 可以读取的资料库。</h2>
+            <p class="lead">产品文档、设计文档、日记、项目复盘都进入 Obsidian。Markdown 的好处是：人能读，AI 也能读。</p>
+          </div>
+          <table class="markdown-table" aria-label="Markdown 语法字典">
+            <thead>
+              <tr>
+                <th>语法</th>
+                <th>含义</th>
+                <th>例子</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>#</td><td>标题</td><td># 项目计划</td></tr>
+              <tr><td>-</td><td>列表</td><td>- 今天要做</td></tr>
+              <tr><td>** **</td><td>强调</td><td>**关键判断**</td></tr>
+              <tr><td>[ ]( )</td><td>链接</td><td>[网站](https://...)</td></tr>
+              <tr><td>![]( )</td><td>图片</td><td>![草图](image.png)</td></tr>
+              <tr><td>` `</td><td>代码</td><td>`git commit`</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="slide brain" id="brain" data-label="外接大脑">
+        <div class="slide-inner board-layout">
+          <div class="board-intro">
+            <p class="kicker">Obsidian plugins</p>
+            <h2>Excalidraw + Claudian，让笔记变成可交互的外接大脑。</h2>
+            <p class="lead">画板用来梳理成长、设计 UI、画建模示意图；Claudian 让 Claude 能读到我过去近一年的文字资料。</p>
+            <div class="board-tabs" aria-label="画板切换">
+              <button type="button" class="active" data-board-tab="spark">Spark</button>
+              <button type="button" data-board-tab="defense">答辩</button>
+              <button type="button" data-board-tab="winter">Canvas</button>
+            </div>
+          </div>
+          <div class="board-stage" data-board="spark">
+            <div class="board-toolbar">
+              <button class="icon-button" type="button" data-board-control="zoom-out" aria-label="缩小"><i data-lucide="minus"></i></button>
+              <button class="icon-button" type="button" data-board-control="reset" aria-label="重置视图"><i data-lucide="scan"></i></button>
+              <button class="icon-button" type="button" data-board-control="zoom-in" aria-label="放大"><i data-lucide="plus"></i></button>
+            </div>
+            <div class="board-viewport"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide sketch" id="sketch" data-label="画给 AI">
+        <div class="slide-inner sketch-grid">
+          <div>
+            <p class="kicker">Draw first, prompt later</p>
+            <h2>有视觉能力的 AI，读图比听我描述方位更直接。</h2>
+            <p class="lead">UI、建模、交互结构，我先在 Excalidraw 里画。Claude 读取画板，再把它渲染成图片给自己看。</p>
+          </div>
+          <div class="sketch-gallery">
+            <img src="assets/images/excalidraw-ui-2.jpg" alt="Excalidraw UI 草图" data-zoomable>
+            <img src="assets/images/excalidraw-modeling.png" alt="Excalidraw 建模示意图" data-zoomable>
+            <img src="assets/images/excalidraw-ui-cai.png" alt="CAI GUI 的 Excalidraw 示意图" data-zoomable>
+            <img src="assets/images/excalidraw-ui-moment.png" alt="关于 Excalidraw 画 UI 的朋友圈截图" data-zoomable>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide claude" id="claude" data-label="Claude">
+        <div class="slide-inner claude-grid">
+          <div>
+            <p class="kicker">Claudian</p>
+            <h2>Claude 不是只回答当前问题，它能成为我的长期读者。</h2>
+            <p class="lead">当它能读到 Obsidian 里的笔记、日记和项目文档，它就能帮我看见字里行间被我忽略的东西。</p>
+            <div class="quote-block">
+              <span>“我发现我开始高强度记录和工作，居然还不到一年。”</span>
+            </div>
+          </div>
+          <img class="wide-shot" src="assets/images/claudian-live.jpg" alt="Claudian 插件实况效果" data-zoomable>
+        </div>
+      </section>
+
+      <section class="slide explorations" id="explorations" data-label="探索">
+        <div class="slide-inner exploration-grid">
+          <div>
+            <p class="kicker">Playful explorations</p>
+            <h2>Cardputer 和 CAI：我开始进入以前觉得“很黑客”的世界。</h2>
+            <p class="lead">从烧录固件、理解硬件，到网络安全实验，我更强烈地感到：不知道怎么做，可以拍照问、截图问、继续追问。</p>
+            <p class="boundary-note">安全探索只适合在授权、自有或教学环境里进行。真正重要的不是破坏能力，而是理解系统边界与防护意识。</p>
+          </div>
+          <div class="explore-media">
+            <img src="assets/images/cardputer-hand.jpg" alt="拿着 Cardputer 的照片" data-zoomable>
+            <img src="assets/images/cardputer-bruce.jpg" alt="Cardputer 上显示 Bruce 固件" data-zoomable>
+            <img src="assets/images/cai-interface.png" alt="CAI 界面" data-zoomable>
+            <img src="assets/images/cai-3.png" alt="CAI 实验截图" data-zoomable>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide silver" id="silver" data-label="银饰">
+        <div class="slide-inner silver-grid">
+          <div class="silver-copy">
+            <p class="kicker">Coding to silver</p>
+            <h2>银饰建模：喜欢的东西，不必停在远观。</h2>
+            <p class="lead">在大理问了银饰店老板工艺后，我立刻向 ChatGPT 求证：AI 建模 + STL 文件 + 淘宝失蜡法工厂，真的能落地。</p>
+            <div class="silver-flow">
+              <span>逛店产生好奇</span>
+              <i data-lucide="arrow-right"></i>
+              <span>AI 求证可行性</span>
+              <i data-lucide="arrow-right"></i>
+              <span>Blender / STL</span>
+              <i data-lucide="arrow-right"></i>
+              <span>小红书预售反馈</span>
+            </div>
+            <p>“高三暑假用 AI 做银饰”成为我目前流量最高的一篇笔记，也让我看见潜在客户、合作伙伴和供应链。</p>
+          </div>
+          <div class="silver-media">
+            <img class="tall" src="assets/images/silver-journey.png" alt="AI 银饰项目长图" data-zoomable>
+            <img src="assets/images/silver-model.png" alt="AI 银饰建模图" data-zoomable>
+            <img src="assets/images/silver-xhs.png" alt="AI 银饰小红书反馈图" data-zoomable>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide peers" id="peers" data-label="同龄人">
+        <div class="slide-inner peers-grid">
+          <div>
+            <p class="kicker">Support peers</p>
+            <h2>我也把工具和点子，发给同龄人继续探索。</h2>
+            <ul class="impact-list">
+              <li><span>Manus 账号</span><strong>发给同学，降低第一次尝试的门槛。</strong></li>
+              <li><span>好奇黑客松</span><strong>给出详细指导和入门教程。</strong></li>
+              <li><span>项目点子</span><strong>好奇杀戮尖塔、国际象棋对战将棋。</strong></li>
+              <li><span>Git / GitHub</span><strong>为了讲清楚协作，我看了两三个小时视频备课。</strong></li>
+            </ul>
+          </div>
+          <div class="peer-collage">
+            <img src="assets/images/hackathon-main.png" alt="好奇黑客松主图" data-zoomable>
+            <img src="assets/images/hackathon-guide-1.png" alt="好奇黑客松新手教程截图 1" data-zoomable>
+            <img src="assets/images/hackathon-work-1.png" alt="好奇黑客松同学作品 1" data-zoomable>
+            <img src="assets/images/git-github-share.jpg" alt="Git 与 GitHub 原理分享备课图" data-zoomable>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide media" id="media" data-label="自媒体">
+        <div class="slide-inner media-grid">
+          <div>
+            <p class="kicker">Build in public</p>
+            <h2>自媒体不是“发成果”，而是把探索过程公开。</h2>
+            <p class="lead">短视频、小红书、朋友圈和工作方法分享，让项目在完成之前就开始获得反馈、关系和下一步机会。</p>
+          </div>
+          <div class="public-loop" aria-label="Build in public 循环">
+            <span>想法</span>
+            <span>过程</span>
+            <span>反馈</span>
+            <span>合作</span>
+            <span>作品集</span>
+          </div>
+          <div class="media-notes">
+            <article><span>银饰</span><p>从“这可行吗”到“有人关注和收藏”。</p></article>
+            <article><span>工具</span><p>分享工作方法，让别人也能借走我的路径。</p></article>
+            <article><span>朋友圈</span><p>持续记录让人知道我正在生成什么。</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide contact" id="contact" data-label="联系">
+        <div class="slide-inner contact-grid">
+          <div>
+            <p class="kicker">Contact</p>
+            <h2>继续看我把好奇心做成东西。</h2>
+            <div class="contact-lines">
+              <p><i data-lucide="git-branch"></i><span>GitHub: xing0325</span></p>
+              <p><i data-lucide="mail"></i><span>lixon0325@gmail.com</span></p>
+            </div>
+          </div>
+          <div class="qr-grid">
+            <figure>
+              <img src="assets/images/qr-wechat.jpg" alt="微信二维码名片" data-zoomable>
+              <figcaption>微信加好友</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/images/qr-xhs.jpg" alt="小红书个人名片" data-zoomable>
+              <figcaption>小红书关注</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button class="icon-button" type="button" id="closeLightbox" aria-label="关闭大图"><i data-lucide="x"></i></button>
+      <img alt="">
+      <p></p>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
